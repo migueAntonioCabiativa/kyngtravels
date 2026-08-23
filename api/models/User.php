@@ -13,13 +13,8 @@ class User
     {
         $sql = "
             SELECT
-                id,
-                user_name as username,
-                first_name,
-                last_name,
-                email,
-                created_at
-            FROM user
+                *
+            FROM vUser_Person
         ";
 
         $stmt = $this->db->query($sql);
