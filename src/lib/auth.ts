@@ -1,6 +1,6 @@
 // Utilidades de autenticación compartidas entre páginas del frontend
 // PUBLIC_API_URL se define en .env (local) o en las variables de entorno del servidor (producción)
-const API_BASE = import.meta.env.PUBLIC_API_URL;
+const API_BASE =  '/api';
 const TOKEN_KEY = 'kyng_token';
 const USER_KEY = 'kyng_user';
 
