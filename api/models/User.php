@@ -73,48 +73,19 @@ class User
         return $user ?: null;
     }
 
-    public function create(string $username, string $first_name, string $last_name, string $email, string $password): bool
+    public function create(string $username, string $password, int $peopleId): bool
     {
         $sql = "
-            INSERT INTO user (user_name, first_name, last_name, email, password)
-            VALUES (:username, :first_name, :last_name, :email, :password)
+            INSERT INTO user (user_name, password, people_id)
+            VALUES (:username, :password, :people_id)
         ";
-        try {
-            $stmt = $this->db->prepare($sql);
-    
-            $result = $stmt->execute([
-                ":username" => $username,
-                ":first_name" => $first_name,
-                ":last_name" => $last_name,
-                ":email" => $email,
-                ":password" => password_hash($password, PASSWORD_DEFAULT)
-            ]);
-            if (!$result) {
-                throw new Exception("Error al ejecutar la consulta SQL para crear el usuario.", 500);
-            }
-        } catch (PDOException $e) {
-            http_response_code($e->getCode() ?: 500);
-            echo json_encode([
-                "success" => false,
-                "message" => "Error al crear el usuario: " . $e->getMessage()
-            ]);
-            return false;
-        } catch (Exception $e) {
-            http_response_code($e->getCode() ?: 500);
-            echo json_encode([              
-                "success" => false,
-                "message" => "Error al crear el usuario: " . $e->getMessage()
-            ]);
-            return false;
-        }
-        
-        
-        echo json_encode([
-            "success" => true,
-            "message" => "Usuario creado exitosamente",
-            "user_id" => $this->db->lastInsertId()
+        $stmt = $this->db->prepare($sql);
+
+        return $stmt->execute([
+            ":username" => $username,
+            ":password" => password_hash($password, PASSWORD_DEFAULT),
+            ":people_id" => $peopleId
         ]);
-        return true;
     }
 
     public function update(int $id, string $first_name, string $last_name, string $email): bool
