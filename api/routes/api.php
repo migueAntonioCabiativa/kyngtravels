@@ -18,6 +18,14 @@ switch ($parts[0]) {
                 $controller->procesarPeticion($method);
                 break;
 
+            case 'people':
+                require_once __DIR__ . '/../middleware/AuthMiddleware.php';
+                require_once __DIR__ . '/../controllers/PeopleController.php';
+                AuthMiddleware::handle();
+                $controller = new PeopleController();
+                $controller->procesarPeticion($method);
+                break;
+
             case 'productos':
                 require_once __DIR__ . '/../controllers/ProductoController.php';
                 $controller = new ProductoController();
