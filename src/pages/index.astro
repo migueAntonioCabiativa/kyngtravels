@@ -1,48 +1,134 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import ExperienceCard from '../components/ExperienceCard.astro';
-import ProcessSection from '../components/ProcessSection.astro';
-
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/figtree';
+import '../styles/inicio.css';
+import { ArrowUp, Camera, ChevronsDown, Home, LogIn, MapPin, Menu, MessageCircle, Send, SkipForward, Users, Bus } from 'lucide-react';
 ---
-<!--
-  Nota de desarrollo:
-  Este proyecto ha sido desarrollado con la asistencia de IA generativa
-  para la optimización de funciones y estructura base.
-  Revisado y validado manualmente por el autor.
--->
 
-<Layout>
-	<Hero />
-	<!-- Sección: proceso de asesoría -->
-	<ProcessSection />
-	
-	<!--<main style="padding:2rem; max-width:1100px; margin:0 auto;color:#111827;">
-		<section id="servicios">
-			<h2>Servicios de asesoría</h2>
-			<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem;">
-				<ServiceCard title="Planificación personalizada" description="Itinerarios a medida, recomendación de alojamiento y transporte." />
-				<ServiceCard title="Itinerarios privados" description="Rutas exclusivas y experiencias locales guiadas por expertos." />
-				<ServiceCard title="Soporte en reservas" description="Asistencia en reservas, cambios y optimización de costos." />
-			</div>
-		</section>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KyngTravels · Una experiencia memorable</title>
+<meta name="description" content="Tours diarios en Santa Marta y Cartagena, viajes en grupo y asesorías para viajar por Colombia, Latinoamérica y Europa." />
+<meta name="theme-color" content="#0A1F2B" />
+<link rel="icon" type="image/svg+xml" href="/faviconKyngtravels.svg" />
+<link rel="icon" href="/faviconKyngtravels.ico" />
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <canvas class="escena3d"></canvas>
+  <div class="armado">
+    <img class="letras" src="/inicio/logo.webp" alt="">
+    <div class="simbolo">
+    <svg viewBox="0 0 291.52 301.76">
+      <defs>
+        <path id="cuerpo" d="m 173.268,296.59027 c -11.70215,-27.33053 -13.16394,-56.24256 -4.20479,-83.16428 5.93275,-17.82756 16.58405,-34.23507 30.0608,-46.30635 3.21155,-2.87661 9.33378,-7.69445 10.15153,-7.98864 0.5469,-0.19677 2.88511,5.23483 9.22852,21.43755 3.64255,9.30404 6.2374,15.47164 6.78466,16.12621 0.28634,0.3425 0.82482,-0.0331 2.70334,-1.88533 1.29018,-1.27217 2.34577,-2.57889 2.34577,-2.90383 0,-0.32495 -1.74102,-9.61984 -3.86894,-20.65533 -2.12792,-11.03549 -4.03241,-20.97669 -4.2322,-22.09156 l -0.36324,-2.02703 3.19219,-2.87352 c 1.75571,-1.58044 4.78031,-4.45627 6.72134,-6.39074 2.84171,-2.83211 3.7583,-3.98129 4.70559,-5.89962 1.57287,-3.18521 1.79816,-4.65237 0.89029,-5.79807 -0.99085,-1.25042 -2.5707,-1.17676 -5.32481,0.24824 -3.0635,1.58509 -4.78353,2.94948 -10.99621,8.72263 -3.01036,2.79738 -5.66154,5.08615 -5.89152,5.08615 -0.90637,0 -10.73488,-2.4179 -27.05358,-6.6554 l -17.1011,-4.44068 -3.2189,3.08533 c -1.7704,1.69693 -3.25881,3.16883 -3.30758,3.27091 -0.0488,0.10206 2.38409,1.15295 5.40637,2.3353 3.02228,1.18234 9.97418,4.11175 15.44868,6.5098 5.47449,2.39804 11.42963,4.97267 13.23363,5.72139 1.804,0.74871 3.28,1.47485 3.28,1.61364 0,0.4614 -5.28395,6.13978 -9.06608,9.74285 -15.49366,14.76013 -35.82791,25.29758 -56.85392,29.46239 -8.2526,1.63467 -11.34155,1.90602 -21.76,1.91155 -10.41475,0.006 -13.35965,-0.25256 -21.760005,-1.90706 -17.40534,-3.42808 -35.20425,-11.67823 -49.44001,-22.91643 -4.186959,-3.30533 -11.411489,-10.4146 -15.197559,-14.9551 l -2.71757,-3.25908 0.0968,-2.13907 c 0.12313,-2.72114 0.30646,-3.34621 0.91362,-3.11494 1.1145,0.42454 8.81259,0.55207 12.26472,0.20319 24.800189,-2.50639 43.403929,-19.50875 48.370499,-44.20685 0.59889,-2.978128 0.72655,-4.636628 0.71888,-9.33896 -0.0102,-6.275731 -0.338,-8.980149 -1.74588,-14.405358 -1.64033,-6.320967 -4.51493,-12.141056 -8.85772,-17.933837 -1.16392,-1.552534 -1.97013,-2.909891 -1.81154,-3.049955 0.15717,-0.138824 1.78095,-1.365348 3.60841,-2.725613 2.80997,-2.09159 3.3674,-2.393855 3.6126,-1.95893 0.90546,1.606108 5.29084,7.057721 7.33032,9.112591 11.368295,11.454044 26.460585,17.073685 43.334445,16.135639 19.35504,-1.075967 36.95317,-12.793801 45.23841,-30.122292 2.05438,-4.29673 3.61424,-8.805839 4.68302,-13.537315 0.46896,-2.076094 0.87786,-3.799912 0.90867,-3.830694 0.0875,-0.08745 4.07267,0.764419 4.18068,0.893723 0.0529,0.06333 4.06947,11.125979 8.92563,24.583584 4.85615,13.457614 8.9211,24.70567 9.03321,24.995687 0.11211,0.290016 0.65981,0.624543 1.21711,0.743395 2.02105,0.431015 10.79608,3.357025 13.8671,4.62396 26.87881,11.088685 49.78904,33.623405 61.16104,60.158595 9.0107,21.02539 11.01205,44.49599 5.81001,68.13635 -2.66739,12.12179 -8.11394,25.39117 -14.71203,35.8428 -14.20607,22.50297 -36.46953,39.28952 -62.39285,47.04397 -10.09385,3.01938 -23.62357,5.10464 -33.10397,5.10215 l -2.57603,-6.7e-4 z"/>
+      </defs>
+      <circle class="orbita" cx="175.5" cy="186" r="115.5"/>
+      <use class="entero" href="#cuerpo" fill="#02C9A8"/>
+      <g fill="#02C9A8">
+        <circle class="punto" cx="12" cy="136" r="11.5"/><circle class="punto" cx="70.4" cy="38" r="11.5"/><circle class="punto" cx="181.5" cy="11.7" r="11.5"/>
+      </g>
+    </svg></div>
+  </div>
+  <div class="espera"><i></i><i></i><i></i></div>
+  <button class="saltar" type="button"><SkipForward size={16} aria-hidden="true" />Saltar</button>
+</div>
+<header>
+  <a class="logo" href="#inicio"><img src="/inicio/logo.webp" alt="KyngTravels, una experiencia memorable"></a>
+  <button class="abrir" aria-expanded="false" aria-controls="menu"><Menu size={18} aria-hidden="true" />Menú</button>
+  <nav class="menu" id="menu" aria-label="Principal"><a href="#quienes">Quiénes somos</a><a href="#grupos">Viajes en grupo</a><a href="#diarios">Tours diarios</a><a href="#destinos">Destinos</a><a href="#como">Cómo lo hacemos</a><a class="boton lima" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20planear%20un%20viaje." target="_blank" rel="noopener"><Send size={18} aria-hidden="true" />Planear mi viaje</a></nav>
+  <a class="cuenta" href="/login" id="auth-nav-link"><LogIn size={17} aria-hidden="true" /><span>Iniciar sesión</span></a>
+</header>
 
-		
+<main>
+<section class="vuelo" id="inicio" aria-label="Recorrido por el avión de KyngTravels">
+  <i class="ancla" id="quienes" style="--p:1.95"></i><i class="ancla" id="grupos" style="--p:3.85"></i><i class="ancla" id="diarios" style="--p:5.5"></i><i class="ancla" id="destinos" style="--p:9.3"></i><i class="ancla" id="como" style="--p:13.55"></i><i class="ancla" id="final" style="--p:16.6"></i>
+  <div class="escena">
+    <canvas aria-hidden="true"></canvas>
+    <div class="velo izq"></div><div class="velo der"></div><div class="velo pie"></div><div class="velo arriba"></div><div class="negro"></div>
 
-		<section id="experiencias" style="margin-top:2rem;">
-			<h2>Experiencias</h2>
-			<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem;">
-				<ExperienceCard name="María González" role="Viajera" text="La asesoría fue impecable: todo planificado y sin sorpresas." />
-				<ExperienceCard name="Carlos Pérez" role="Pareja" text="Nos diseñaron un itinerario perfecto para nuestra luna de miel." />
-				<ExperienceCard name="Ana Ruiz" role="Aventurera" text="Excelente atención y propuestas únicas en cada destino." />
-			</div>
-		</section> 
+    <div class="tramo portada" data-de="-1" data-a=".75" data-velo="izq"><div class="texto">
+      <h1>Una experiencia <em>memorable</em></h1>
+      <p class="suave">Somos una pareja viajera que ama regalar experiencias. Tours diarios en Santa Marta y Cartagena, y viajes por Colombia, Latinoamérica y Europa.</p>
+      <div class="botones"><a class="boton lima" href="#destinos"><MapPin size={18} aria-hidden="true" />Ver a dónde vamos</a><a class="boton borde" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20planear%20un%20viaje." target="_blank" rel="noopener"><Send size={18} aria-hidden="true" />Planear mi viaje</a></div>
+    </div></div>
 
-		<section id="contacto" style="margin-top:2rem;text-align:center;">
-			<h2>Solicita tu asesoría</h2>
-			<p style="color:#374151;">Agenda una llamada o envíanos un mensaje y te contactaremos para comenzar.</p>
-			<a href="mailto:contacto@kyngtravels.test" class="btn primary" style="display:inline-block;margin-top:1rem;padding:0.8rem 1.2rem;border-radius:8px;color:#fff;text-decoration:none;background:linear-gradient(90deg,#06b6d4,#3b82f6);">Contactar</a>
-		</section>
-	</main> -->
-</Layout>
+    <div class="tramo der cola" data-de="1.4" data-a="2.5" data-velo="der"><div class="texto">
+      <h2>Somos dos, y nos encanta regalar experiencias</h2>
+      <p class="suave">Viajamos en pareja y armamos para ti los planes que a nosotros nos gustaría vivir. Y cuando el camino se deja, lo hacemos en moto.</p>
+      <a class="boton borde" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20conocerlos." target="_blank" rel="noopener"><MessageCircle size={18} aria-hidden="true" />Escríbenos</a>
+    </div></div>
+
+    <div class="tramo der" data-de="3.3" data-a="4.4" data-velo="der"><div class="texto">
+      <h2>Hacemos viajes en grupo</h2>
+      <p class="suave">Tú te montas y nosotros nos encargamos. Vamos contigo como anfitriones, sobre todo al Quindío, Santa Marta y Bogotá.</p>
+      <a class="boton borde" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20saber%20de%20los%20viajes%20en%20grupo." target="_blank" rel="noopener"><Users size={18} aria-hidden="true" />Preguntar por los viajes</a>
+    </div></div>
+
+    <div class="tramo" data-de="5.1" data-a="6.8" data-velo="izq"><div class="texto">
+      <h2>Hacemos tours todos los días</h2>
+      <p class="suave">Asómate por la ventanilla. Si ya estás en la costa, salimos hoy o mañana.</p>
+      <ul class="lista ventanas">
+        <li><h3>Santa Marta</h3><p>Mar, delfines y atardeceres en nuestra casa.</p></li>
+        <li><h3>Cartagena</h3><p>La ciudad amurallada, con planes diarios.</p></li>
+      </ul>
+      <a class="boton borde" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20saber%20de%20los%20tours%20diarios." target="_blank" rel="noopener"><Bus size={18} aria-hidden="true" />Preguntar por los tours</a>
+    </div></div>
+
+    <div class="tramo mapa" data-de="9.05" data-a="12.15" data-velo="izq"><div class="texto">
+      <h2>¿Qué lugar te gustaría visitar?</h2>
+      <div class="zonas" role="group" aria-label="Región"><button type="button"><Home size={16} aria-hidden="true" />Colombia</button><button type="button"><MapPin size={16} aria-hidden="true" />Latinoamérica</button><button type="button"><MapPin size={16} aria-hidden="true" />Europa</button></div>
+      <ol class="destinos"></ol>
+      <p class="pista"></p>
+    </div></div>
+
+    <div class="tramo" data-de="13.4" data-a="15" data-velo="izq"><div class="texto">
+      <h2>Así movemos tu viaje</h2>
+      <p class="suave">También te asesoramos a la medida, dentro o fuera del país.</p>
+      <ol class="pasos">
+        <li><h3>Cuéntanos tu sueño</h3><p><span>Destino, presupuesto y lo que te gusta.</span></p></li>
+        <li><h3>Investigamos</h3><p><span>Buscamos las mejores opciones para ti.</span></p></li>
+        <li><h3>Te presentamos el plan</h3><p><span>Propuesta detallada, con precios claros.</span></p></li>
+        <li><h3>Reservamos</h3><p><span>Vuelos, hoteles, tours y seguros.</span></p></li>
+        <li><h3>Te acompañamos</h3><p><span>Antes, durante y después del viaje.</span></p></li>
+      </ol>
+      <a class="boton borde" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20una%20asesor%C3%ADa%20de%20viaje." target="_blank" rel="noopener"><MessageCircle size={18} aria-hidden="true" />Pedir asesoría</a>
+    </div></div>
+
+    <div class="tramo cierre" data-de="16" data-a="99" data-velo="pie"><div class="texto">
+      <h2>¿A dónde quieres que te llevemos?</h2>
+      <div class="botones"><a class="boton lima" href="https://wa.me/573160521456?text=Hola%2C%20quiero%20planear%20un%20viaje." target="_blank" rel="noopener"><MessageCircle size={18} aria-hidden="true" />Contáctanos</a><a class="boton borde" href="https://www.instagram.com/kyngtravels/" target="_blank" rel="noopener"><Camera size={18} aria-hidden="true" />Ver Instagram</a></div>
+    </div></div>
+
+    <div class="puntos-avion">
+      <button class="punto-avion" data-ir="diarios"><i></i><span>Tours diarios</span></button>
+      <button class="punto-avion abajo" data-ir="grupos"><i></i><span>Viajes en grupo</span></button>
+      <button class="punto-avion abajo" data-ir="como"><i></i><span>Cómo lo hacemos</span></button>
+      <button class="punto-avion" data-ir="quienes"><i></i><span>Quiénes somos</span></button>
+      <button class="punto-avion abajo" data-ir="destinos"><i></i><span>A dónde vamos</span></button>
+    </div>
+    <button class="baja" type="button" tabindex="-1"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="#99FF00" d="M12 23c-.9 0-1.4-1.6-1.4-3.200V15.500L2 11V8.800l8.600 2.200V5.300L8 3.300V1.800l4 1 4-1v1.500l-2.600 2V11L22 8.800V11l-8.600 4.500v4.300C13.400 21.400 12.900 23 12 23z"/></svg></i><b>Baja con el scroll para despegar</b></button>
+    <nav class="rumbo" aria-label="Partes del recorrido">
+      <a href="#inicio" data-p="0"><span>Inicio</span></a><a href="#quienes" data-p="1"><span>Quiénes somos</span></a><a href="#grupos" data-p="2.9"><span>Viajes en grupo</span></a><a href="#diarios" data-p="4.8"><span>Tours diarios</span></a><a href="#destinos" data-p="8"><span>A dónde vamos</span></a><a href="#como" data-p="12.8"><span>Cómo lo hacemos</span></a><a href="#final" data-p="15.6"><span>Contáctanos</span></a>
+    </nav>
+  </div>
+</section>
+</main>
+
+<button class="volver" type="button" aria-label="Volver al inicio"><ArrowUp size={18} aria-hidden="true" /><b>Inicio</b></button>
+
+<footer><div class="ancho"><div class="pie">
+<div><img src="/inicio/logo.webp" alt="KyngTravels"><p class="suave">Agencia de viajes en Santa Marta, Colombia.</p></div>
+<ul><li><a href="#quienes">Quiénes somos</a></li><li><a href="#grupos">Viajes en grupo</a></li><li><a href="#diarios">Tours diarios</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#como">Cómo lo hacemos</a></li></ul>
+<ul><li><a href="https://wa.me/573160521456">WhatsApp 316 052 1456</a></li><li><a href="https://www.instagram.com/kyngtravels/">@kyngtravels</a></li><li><a href="mailto:gerencia@kyngtravels.com">gerencia@kyngtravels.com</a></li><li><a href="/aviso-legal">Aviso legal</a></li><li><a href="/politica-de-privacidad">Política de privacidad</a></li></ul>
+</div><p class="legal">NIT 1082846392-2 · © {new Date().getFullYear()} KyngTravels</p></div></footer>
+
+
+<script>
+	import '../scripts/inicio/pagina.js';
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Todo pasa por index.php: así .env, las librerías y las migraciones no se pueden leer desde fuera.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^index\.php$ - [L]
+    RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
+<Files ".env">
+    Require all denied
+</Files>

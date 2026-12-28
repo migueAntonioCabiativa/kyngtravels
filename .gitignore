@@ -31,3 +31,6 @@ api/storage/
 
 # jetbrains setting folder
 .idea/
+
+# contiene el hash de la contraseña del administrador
+database/sql/hostinger/admin.sql

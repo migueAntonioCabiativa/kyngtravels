@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AcceptInvitation from '../portal/AcceptInvitation';
+import '../styles/portal.css';
+---
+
+<Layout hideHeader={true} hideFooter={true}>
+  <div class="pantalla-acceso">
+    <a href="/" aria-label="Volver a la página principal"><img src="/inicio/logo.webp" alt="KyngTravels" /></a>
+    <AcceptInvitation client:only="react" />
+  </div>
+</Layout>

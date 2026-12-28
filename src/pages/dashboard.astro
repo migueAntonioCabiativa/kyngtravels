@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Portal from '../portal/Portal';
+import '../styles/portal.css';
+---
+
+<Layout hideHeader={true} hideFooter={true}>
+  <Portal client:only="react" />
+</Layout>
