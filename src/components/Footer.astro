@@ -1,13 +1,15 @@
 ---
+import { ArrowLeft } from 'lucide-react';
 ---
 
 <footer class="site-footer">
+  <p class="volver-inicio"><a href="/"><ArrowLeft size={18} aria-hidden="true" />Volver al inicio</a></p>
   <div class="inner">
     <div>
       <strong>Kyngtravels</strong>
-      <p style="margin:0.25rem 0;color:#6b7280;">Asesorías personalizadas de viaje</p>
+      <p class="suave">Agencia de viajes en Santa Marta, Colombia</p>
     </div>
-    <div style="text-align:right;color:#6b7280;">
+    <div class="datos">
       <div>Contacto: contacto@kyngtravels.com</div>
       <div style="margin-top:0.5rem;"><a class="privacy-link" href="/politica-de-privacidad">Política de Privacidad</a></div>
       <div style="margin-top:0.5rem;"><a class="privacy-link" href="/aviso-legal">Aviso Legal</a></div>
@@ -17,9 +19,14 @@
 </footer>
 
 <style>
-  .site-footer{border-top:1px solid #eef2f7;background:#fff;padding:1.25rem 0;margin-top:2rem}
+  .site-footer{border-top:1px solid var(--linea);padding:2rem 0;margin-top:2rem;color:var(--bruma);font-size:15px}
+  .volver-inicio{text-align:center;margin:0 0 2rem}
+  .volver-inicio a{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border:2px solid var(--menta);border-radius:999px;color:var(--espuma);font-weight:700;text-decoration:none}
+  .volver-inicio a:hover{background:var(--menta);color:var(--noche)}
   .inner{max-width:1100px;margin:0 auto;padding:0 1rem;display:flex;justify-content:space-between;align-items:center}
-  .privacy-link{color:#0984e3;text-decoration:none;font-weight:600}
+  .suave{margin:0.25rem 0}
+  .datos{text-align:right}
+  .privacy-link{color:var(--menta);text-decoration:none;font-weight:600}
   .privacy-link:hover{text-decoration:underline}
-  @media(max-width:640px){ .inner{flex-direction:column;gap:0.75rem;text-align:center} }
+  @media(max-width:640px){ .inner{flex-direction:column;gap:0.75rem;text-align:center} .datos{text-align:center} }
 </style>

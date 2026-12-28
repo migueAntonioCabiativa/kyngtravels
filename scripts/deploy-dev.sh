@@ -26,5 +26,6 @@ find "$WEB/api" -mindepth 1 -maxdepth 1 ! -name storage -exec mv -t "$OLD/api" {
 
 cp -a dist/. "$WEB/"
 cp -a api/. "$WEB/api/"
+rm -f "$WEB/api/.env.migrator" # la cuenta que puede alterar tablas no va al servidor web
 
 echo "Desplegado en $WEB. Versión anterior en $OLD"
