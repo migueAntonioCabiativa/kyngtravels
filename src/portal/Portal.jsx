@@ -20,7 +20,7 @@ export const SECTIONS = [
   { path: 'admin/aplicaciones', label: 'Aplicaciones', icon: AppWindow, permission: 'applications.read' },
   { path: 'admin/auditoria', label: 'Auditoría', icon: History, permission: 'audit.read' },
 ];
-const READ = SECTIONS.map((s) => s.permission).filter(Boolean);
+const READ = [...SECTIONS.map((s) => s.permission).filter(Boolean), 'visits.read'];
 
 // Ruta, permiso necesario y pantalla. La decisión real se toma siempre en el servidor.
 const ROUTES = [

@@ -1,11 +1,13 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Visitas from '../components/Visitas.astro';
 import '@fontsource-variable/outfit';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 
-const { hideHeader = false, hideFooter = false } = Astro.props;
+// Las pantallas del portal van sin encabezado y no cuentan como visitas de la web.
+const { hideHeader = false, hideFooter = false, contar = !hideHeader, title = 'KyngTravels · Una experiencia memorable' } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,7 +19,7 @@ const { hideHeader = false, hideFooter = false } = Astro.props;
 		<link rel="icon" href="/faviconKyngtravels.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="theme-color" content="#0A1F2B" />
-		<title>KyngTravels · Una experiencia memorable</title>
+		<title>{title}</title>
 	</head>
 	<body>
 		{!hideHeader && <Header />}
@@ -25,6 +27,7 @@ const { hideHeader = false, hideFooter = false } = Astro.props;
 			<slot />
 		</main>
 		{!hideFooter && <Footer />}
+		{contar && <Visitas />}
 	</body>
 </html>
 

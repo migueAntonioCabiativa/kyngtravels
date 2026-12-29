@@ -1,0 +1,47 @@
+---
+import { House, MapPin } from 'lucide-react';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada · KyngTravels" hideFooter={true} contar={false}>
+  <section class="perdida">
+    <div class="cifra" role="img" aria-label="Error 404">
+      <span>4</span>
+      <svg viewBox="-120 -120 240 240" aria-hidden="true">
+        <circle r="72" class="mar" />
+        <g class="lineas">
+          <ellipse rx="26" ry="72" /><ellipse rx="54" ry="72" /><path d="M0-72V72M-72 0H72M-62-36H62M-62 36H62" />
+        </g>
+        <circle r="98" class="ruta" />
+        <g class="vuelta"><path class="avion" transform="translate(0 -98) scale(1.5)" d="M17 0 13-2.2H5L-3-14H-7L-3-2.2-10-1.8-13-5.5H-15.5L-14 0-15.5 5.5H-13L-10 1.8-3 2.2-7 14H-3L5 2.2H13Z" /></g>
+      </svg>
+      <span>4</span>
+    </div>
+    <h1>Esta ruta no está en el mapa</h1>
+    <p>La página que buscas no existe o cambió de lugar. Volvamos a un destino conocido.</p>
+    <div class="botones">
+      <a class="lima" href="/"><House size={18} aria-hidden="true" />Volver al inicio</a>
+      <a href="/#destinos"><MapPin size={18} aria-hidden="true" />Ver destinos</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .perdida{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:16px;padding:104px 20px 40px;text-align:center;background:linear-gradient(180deg,var(--noche),#14566a)}
+  .cifra{display:flex;align-items:center;justify-content:center;font:800 clamp(100px,min(30vw,34svh),240px)/1 'Outfit Variable',sans-serif;letter-spacing:-.04em}
+  .cifra svg{width:1.15em;height:1.15em;margin:0 -.08em;flex:none}
+  .mar{fill:var(--noche2);stroke:var(--menta);stroke-width:5}
+  .lineas{fill:none;stroke:var(--menta);stroke-width:2;opacity:.55}
+  .ruta{fill:none;stroke:var(--fucsia);stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 11}
+  .avion{fill:var(--lima)}
+  .vuelta{animation:vuelta 9s linear infinite}
+  @keyframes vuelta{to{transform:rotate(360deg)}}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.1;text-wrap:balance}
+  p{margin:0;max-width:46ch;color:var(--bruma);font-size:18px;line-height:1.5}
+  .botones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px}
+  .botones a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 24px;border:2px solid var(--espuma);border-radius:999px;color:var(--espuma);font-weight:700;text-decoration:none}
+  .botones a:hover{border-color:var(--menta)}
+  .botones .lima{background:var(--lima);border-color:var(--lima);color:var(--noche)}
+  .botones a:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){.vuelta{animation:none;transform:rotate(40deg)}}
+</style>

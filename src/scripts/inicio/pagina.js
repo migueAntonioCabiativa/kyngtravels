@@ -79,15 +79,15 @@ for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>agarre=null)
 
 /* Scroll con paradas: cada gesto de rueda o panel táctil llega máximo a la parada siguiente, aunque el impulso sea largo */
 PARADAS.forEach(p=>{const i=document.createElement('i');i.className='ancla parada';i.style.setProperty('--p',p);vuelo.prepend(i)});
-let meta=null,pos=0,velo=0,gesto=null;const raiz0=document.documentElement;
-const soltar=()=>{meta=null;velo=0;gesto=null;raiz0.classList.remove('solo')};
+let meta=null,pos=0,velo=0,gesto=null,prisa=1;const raiz0=document.documentElement;
+const soltar=()=>{meta=null;velo=0;gesto=null;prisa=1;raiz0.classList.remove('solo')};
 const vecina=(p,d)=>d>0?PARADAS.find(x=>x>p+.04)??ULTIMA:PARADAS.findLast(x=>x<p-.04)??0;
-const llevar=p=>{if(meta===null){pos=bruto();velo=0}meta=p;raiz0.classList.add('solo')};
+const llevar=p=>{prisa=1;if(meta===null){pos=bruto();velo=0}meta=p;raiz0.classList.add('solo')};
 function irA(p){if(quieto.matches)scrollTo({top:p*alto*PASO,behavior:'instant'});else llevar(p)}
 function avanzar(dt){
   if(gesto&&!gesto.fin&&performance.now()-gesto.t>170){gesto.fin=true;if(meta!==null&&Math.abs(meta-gesto.base)>.09)meta=gesto.tope}
   if(meta===null)return;
-  const d=meta-pos,tope=Math.max(1.5,Math.abs(d)*.8);velo+=(lim(d*3.2,-tope,tope)-velo)*(1-Math.exp(-dt*7));pos+=velo*dt;
+  const d=meta-pos,tope=Math.max(1.5,Math.abs(d)*.8)*prisa;velo+=(lim(d*3.2*prisa,-tope,tope)-velo)*(1-Math.exp(-dt*7));pos+=velo*dt;
   if(Math.abs(d)<.003){pos=meta;velo=0;if(gesto&&!gesto.llego)gesto.llego=performance.now();if(!gesto||gesto.fin)meta=null}
   scrollTo({top:Math.round(pos*alto*PASO),behavior:'instant'});if(meta===null)raiz0.classList.remove('solo');
 }
@@ -102,7 +102,24 @@ addEventListener('wheel',e=>{
   }
   gesto.t=ya;gesto.m=m;const q=(meta??p)+dir*Math.min(m,120)/alto*1.15;llevar(dir>0?Math.min(q,gesto.tope):Math.max(q,gesto.tope));
 },{passive:false});
-for(const n of ['touchstart','pointerdown'])addEventListener(n,soltar,{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')soltar()},{passive:true});
+/* Pantallas táctiles: basta un deslizamiento corto (18 px) para pasar a la parada siguiente; cada deslizamiento avanza una sola */
+let toque=null;
+addEventListener('touchstart',e=>{const t=e.touches[0],libre=PRUEBA!==undefined||e.touches.length>1||!vuelo.contains(e.target);toque=libre?null:{x:t.clientX,y:t.clientY,modo:''};if(libre)soltar()},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!toque||toque.modo==='nativo')return;
+  if(raiz0.classList.contains('entrando')||e.touches.length>1){toque=null;return}
+  const t=e.touches[0],dx=t.clientX-toque.x,dy=toque.y-t.clientY,p=bruto();
+  if(!toque.modo){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
+    // de lado se gira el avión; al llegar al final (o arriba del todo) sigue el scroll normal
+    if(Math.abs(dx)>Math.abs(dy)||p>ULTIMA+.03||p>ULTIMA-.02&&dy>0||p<.02&&dy<0){toque.modo='nativo';if(p>ULTIMA-.02)soltar();return}
+    toque.modo='paradas';agarre=null;
+  }
+  if(e.cancelable)e.preventDefault();
+  if(toque.modo==='paradas'&&Math.abs(dy)>=18){toque.modo='listo';irA(vecina(meta??p,Math.sign(dy)));prisa=1.6}
+},{passive:false});
+for(const n of ['touchend','touchcancel'])addEventListener(n,()=>toque=null,{passive:true});
 addEventListener('keydown',e=>{
   const d={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key],p=bruto();
   if(!d||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.('a,button,input,textarea,select')&&e.key===' '||raiz0.classList.contains('entrando')){if(['Home','End','Tab'].includes(e.key))soltar();return}

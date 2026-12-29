@@ -2,6 +2,7 @@
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`applications` TO 'kyngtravels_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`users` TO 'kyngtravels_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`credentials` TO 'kyngtravels_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`page_visits` TO 'kyngtravels_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`permissions` TO 'kyngtravels_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`roles` TO 'kyngtravels_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON `kyngtravels`.`role_permissions` TO 'kyngtravels_app'@'localhost';

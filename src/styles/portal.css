@@ -45,6 +45,8 @@ code{color:var(--bruma);font-size:13px}
 .mosaico{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .mosaico .btn-p{justify-self:start}
 .cifra strong{font:800 40px/1 'Outfit Variable',sans-serif;color:var(--menta)}
+.parte{position:relative;display:flex;align-items:center;gap:8px;min-width:130px}.parte::before{content:"";position:absolute;left:0;width:80px;height:8px;border-radius:9px;background:var(--noche)}.parte i{position:absolute;left:0;height:8px;border-radius:9px;background:var(--menta)}.parte b{margin-left:90px;font-weight:600}
+.tarjeta .cifra{background:var(--noche)}
 .dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}.filtros input,.filtros select{flex:1 1 170px;width:auto}
 .formulario{display:grid;gap:14px;max-width:520px}

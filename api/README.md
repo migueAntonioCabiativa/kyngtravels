@@ -71,6 +71,13 @@ Los `.sql` de usuarios para un servidor propio están en `database/sql/servidor-
 
 Cada cambio es un archivo nuevo en `migrations/` que devuelve una lista de sentencias SQL. Los ya aplicados no se editan.
 
+## Visitas de la web
+
+Cada página pública avisa a `POST /api/v1/visits` y se suma un contador por página y día (`page_visits`). No se guarda
+quién visita. Recargar en la misma pestaña antes de 30 minutos no suma, y los robots tampoco. El portal no se cuenta.
+Al crear una página pública, añádela a `SITE_PAGES` en `routes/visits.php`: las que no están ahí no se cuentan.
+Los datos se ven en el Dashboard con el permiso `visits.read`.
+
 ## Diferencias con IMS
 
 No hay empresas ni productos (son de otras aplicaciones), y la auditoría vive en la misma base que el resto.

@@ -28,6 +28,15 @@ export const Card = ({ title, subtitle, actions, children }) => (
   </section>
 );
 
+export const Stat = ({ icon: Icon, label, value, detail }) => (
+  <article className="tarjeta cifra">
+    <Icon size={22} />
+    <span className="tenue">{label}</span>
+    <strong>{value}</strong>
+    {detail && <small className="tenue">{detail}</small>}
+  </article>
+);
+
 export const PageHeader = ({ title, subtitle, actions }) => (
   <div className="titulo">
     <div>

@@ -1,22 +1,20 @@
 import { AppWindow, History, KeyRound, MonitorSmartphone, ShieldCheck, ShieldAlert, UserPlus, Users, UsersRound } from 'lucide-react';
 import { get } from '../api';
 import { STATUS } from '../labels';
-import { Button, Card, Loaded, PageHeader, useLoad } from '../ui';
+import { Button, Card, Loaded, PageHeader, Stat, useLoad } from '../ui';
+import Visits from './Visits';
 
-const Stat = ({ icon: Icon, label, value, detail }) => (
-  <article className="tarjeta cifra">
-    <Icon size={22} />
-    <span className="tenue">{label}</span>
-    <strong>{value}</strong>
-    {detail && <small className="tenue">{detail}</small>}
-  </article>
-);
+const SUMMARY = ['users.read', 'sessions.read', 'roles.read', 'permissions.read', 'applications.read', 'groups.read', 'audit.read'];
 
 export default function Dashboard({ me }) {
-  const state = useLoad(() => get('admin/summary'), []);
+  // Quien solo puede ver las visitas no tiene resumen del portal.
+  const summary = SUMMARY.some(me.can);
+  const state = useLoad(async () => (summary ? get('admin/summary') : {}), []);
   return (
     <>
-      <PageHeader title="Dashboard" subtitle="Cómo está el portal ahora." />
+      <PageHeader title="Dashboard" subtitle={me.can('visits.read') ? 'Las visitas de la web y cómo está el portal ahora.' : 'Cómo está el portal ahora.'} />
+      {me.can('visits.read') && <Visits />}
+      {summary && <h2>Portal</h2>}
       <Loaded state={state}>
         {(s) => (
           <div className="mosaico">

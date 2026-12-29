@@ -1,0 +1,2 @@
+# Página propia para las direcciones que no existen (Hostinger). En nginx: error_page 404 /404.html;
+ErrorDocument 404 /404.html

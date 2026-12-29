@@ -29,7 +29,7 @@ function route(string $m, string $pattern, callable $handler): void
 
 try {
     guardOrigin();
-    foreach (['auth', 'users', 'rbac', 'groups', 'audit', 'setup'] as $file) require __DIR__ . "/routes/$file.php";
+    foreach (['auth', 'users', 'rbac', 'groups', 'audit', 'visits', 'setup'] as $file) require __DIR__ . "/routes/$file.php";
     notFound('Ruta no encontrada');
 } catch (ApiError $e) {
     send(['error' => ['code' => $e->type, 'message' => $e->getMessage(), 'details' => $e->details]], $e->status);

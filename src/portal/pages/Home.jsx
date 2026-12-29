@@ -4,7 +4,7 @@ import { Button, Empty, Loaded, PageHeader, useLoad } from '../ui';
 
 export default function Home({ me }) {
   const state = useLoad(() => get('auth/applications'), []);
-  const admin = ['users.read', 'groups.read', 'roles.read', 'permissions.read', 'applications.read', 'audit.read'].some(me.can);
+  const admin = ['users.read', 'groups.read', 'roles.read', 'permissions.read', 'applications.read', 'audit.read', 'visits.read'].some(me.can);
 
   return (
     <>
@@ -35,7 +35,7 @@ export default function Home({ me }) {
                   <article className="tarjeta">
                     <Settings size={28} />
                     <h3>Administración</h3>
-                    <p className="tenue">Usuarios, roles, permisos, aplicaciones y auditoría.</p>
+                    <p className="tenue">Visitas de la web, usuarios, roles, permisos, aplicaciones y auditoría.</p>
                     <Button icon={Settings} variant="lima" href="#/admin">Abrir</Button>
                   </article>
                 </div>
